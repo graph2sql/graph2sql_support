@@ -1,0 +1,14 @@
+name: graph2sql
+services:
+  graph2sql:
+    image: graph2sql/graph2sql:latest
+    restart: unless-stopped
+    container_name: graph2sql
+    command: npm run server -- -verbose
+    ports:
+        - "8000:8000"
+    environment:
+        GRAPH2SQL_HOME: $HOME/graph2sql
+        HTTP_PORT: 8000
+    volumes:
+        - $HOME:$HOME
