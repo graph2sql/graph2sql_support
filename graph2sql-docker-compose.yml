@@ -12,3 +12,6 @@ services:
         HTTP_PORT: 8000
     volumes:
         - $HOME:$HOME
+networks:
+  docker-net:
+    external: true
